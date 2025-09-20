@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "target": "ES2020",
+    "module": "ESNext"
+  },
+  "include": [
+    "src/server/**/*",
+    "src/database/**/*",
+    "src/types/**/*"
+  ],
+  "exclude": [
+    "src/components/**/*",
+    "src/hooks/**/*",
+    "dist",
+    "node_modules"
+  ]
+}
