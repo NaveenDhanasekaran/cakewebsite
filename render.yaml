@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: sweetcraft-bakery
+    env: node
+    plan: free
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - package.json
+        - vite.config.ts
+        - tsconfig.server.json
+        - src/**
+    installCommand: npm ci --include=dev
+    buildCommand: npm run build && npm run build:server
+    startCommand: node dist/server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+    # Uncomment this section to attach a persistent disk for SQLite
+    # disks:
+    #   - name: data
+    #     mountPath: /var/data
+    #     sizeGB: 1
+    # envVars:
+    #   - key: NODE_ENV
+    #     value: production
+    #   - key: DATABASE_URL
+    #     value: /var/data/sweetcraft.db

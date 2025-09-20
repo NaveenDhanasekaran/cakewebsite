@@ -2,7 +2,13 @@ import Database from 'better-sqlite3';
 import path from 'path';
 import fs from 'fs';
 
-const dbPath = path.join(process.cwd(), 'sweetcraft.db');
+// Resolve database file path. Prefer env var to support Render persistent disks.
+const dbPath = process.env.DATABASE_URL || path.join(process.cwd(), 'sweetcraft.db');
+// Ensure directory for database exists
+const dbDir = path.dirname(dbPath);
+if (!fs.existsSync(dbDir)) {
+  fs.mkdirSync(dbDir, { recursive: true });
+}
 export const db = new Database(dbPath);
 
 // Initialize database with schema
